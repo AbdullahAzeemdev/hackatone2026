@@ -11,6 +11,7 @@ body {
   background: linear-gradient(90deg, #f2efe7, #efe4d2);
   color: #222;
   overflow-x: hidden;
+  line-height: 1.6;
 }
 
 /* GLOBAL WIDTH CONTROL */
@@ -18,8 +19,7 @@ body {
 .hero,
 .container {
   max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto;
 }
 
 /* NAVBAR */
@@ -50,6 +50,7 @@ body {
   font-weight: bold;
 }
 
+/* NAV LINKS */
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -59,6 +60,12 @@ nav a {
   margin-left: 25px;
   text-decoration: none;
   color: #666;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #1fa37a;
 }
 
 nav .active {
@@ -75,6 +82,7 @@ nav .active {
   border-radius: 30px;
   background: linear-gradient(135deg, #1c2d2a, #2c3d39);
   color: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
 
 .hero h1 {
@@ -85,7 +93,7 @@ nav .active {
 
 .hero .sub {
   max-width: 600px;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .label {
@@ -109,6 +117,12 @@ nav .active {
   background: #f7f3ec;
   padding: 30px;
   border-radius: 25px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
 }
 
 .card h2 {
@@ -126,6 +140,11 @@ nav .active {
   border-radius: 18px;
   margin-top: 15px;
   flex-wrap: wrap;
+  transition: 0.3s;
+}
+
+.user:hover {
+  background: #e7e1d7;
 }
 
 .avatar {
@@ -188,6 +207,7 @@ nav .active {
   height: 8px;
   background: #ddd;
   border-radius: 10px;
+  overflow: hidden;
 }
 
 .fill {
@@ -224,7 +244,6 @@ nav .active {
 
   nav {
     width: 100%;
-    justify-content: flex-start;
   }
 
   nav a {

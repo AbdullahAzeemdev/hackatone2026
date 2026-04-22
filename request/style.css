@@ -11,6 +11,8 @@ body {
   background: linear-gradient(to right, #e9e4da, #e6dccb);
   padding: 40px;
   overflow-x: hidden;
+  color: #222;
+  line-height: 1.6;
 }
 
 /* GLOBAL WIDTH */
@@ -19,8 +21,7 @@ body {
 .stats,
 .requests {
   max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto;
 }
 
 /* HERO */
@@ -29,10 +30,11 @@ body {
   color: white;
   padding: 50px;
   border-radius: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
 
 .hero h1 {
-  font-size: clamp(26px, 5vw, 42px);
+  font-size: clamp(24px, 5vw, 42px);
   margin: 15px 0;
 }
 
@@ -67,32 +69,61 @@ body {
   border-radius: 10px;
 }
 
+/* LINKS */
 .links {
   display: flex;
   gap: 30px;
   color: #666;
   flex-wrap: wrap;
+  text-decoration: none;
+}
+
+.links span {
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.links span, .links a {
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none;
+  color: #666;
+
+}
+
+.links span:hover, .links a:hover {
+  color: #1f8f7a;
+  transform: translateY(-2px);
 }
 
 .links .active {
   background: #dcefe9;
   padding: 8px 16px;
   border-radius: 20px;
+  color: #1f8f7a;
 }
 
 /* STATS */
 .stats {
   display: flex;
   gap: 20px;
-  flex-wrap: wrap; /* key fix */
+  flex-wrap: wrap;
 }
 
+/* CARD */
 .card {
   flex: 1;
   min-width: 250px;
   background: #f4efe6;
   padding: 25px;
   border-radius: 20px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
 }
 
 .card h2 {
@@ -105,23 +136,32 @@ body {
   background: #f4efe6;
   padding: 30px;
   border-radius: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
 }
 
 .requests h2 {
   margin: 10px 0 20px;
 }
 
+/* REQUEST CARD */
 .req-card {
   background: #f9f6f1;
   padding: 20px;
   border-radius: 18px;
   margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+.req-card:hover {
+  transform: translateY(-3px);
+  background: #f3eee7;
 }
 
 .req-card h4 {
   margin-bottom: 8px;
 }
 
+/* BADGES */
 .badges {
   margin-top: 10px;
   display: flex;
@@ -134,8 +174,14 @@ body {
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 12px;
+  transition: 0.3s;
 }
 
+.badges span:hover {
+  background: #cfe6df;
+}
+
+/* TEXT STYLES */
 .mini {
   font-size: 12px;
   letter-spacing: 2px;
@@ -183,7 +229,7 @@ body {
   }
 
   .stats {
-    flex-direction: column; /* stack cards */
+    flex-direction: column;
   }
 
   .requests {
@@ -203,9 +249,5 @@ body {
 
   .requests {
     padding: 15px;
-  }
-
-  .hero h1 {
-    font-size: 24px;
   }
 }

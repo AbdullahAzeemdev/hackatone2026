@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* RESET */
 * {
   margin: 0;
   padding: 0;
@@ -5,9 +8,14 @@
   font-family: "Inter", sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: linear-gradient(90deg, #f2efe7, #efe6d7);
   color: #222;
+  line-height: 1.6;
 }
 
 /* NAVBAR */
@@ -38,6 +46,7 @@ body {
   font-weight: bold;
 }
 
+/* NAV LINKS */
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -48,6 +57,11 @@ nav a {
   text-decoration: none;
   color: #666;
   font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #1fa37a;
 }
 
 nav .active {
@@ -64,6 +78,7 @@ nav .active {
   border-radius: 30px;
   background: linear-gradient(135deg, #1c2d2a, #2c3d39);
   color: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
 
 .hero .label {
@@ -73,7 +88,7 @@ nav .active {
 }
 
 .hero h1 {
-  font-size: 48px;
+  font-size: clamp(28px, 5vw, 48px);
   max-width: 800px;
   margin: 10px 0;
 }
@@ -83,21 +98,27 @@ nav .active {
   opacity: 0.8;
 }
 
-/* MAIN */
+/* MAIN CONTAINER */
 .container {
   display: flex;
   gap: 30px;
   padding: 30px 60px;
-  flex-wrap: wrap; /* important */
+  flex-wrap: wrap;
 }
 
 /* CARD */
 .card {
   flex: 1;
-  min-width: 300px; /* prevents squishing */
+  min-width: 300px;
   background: #f7f3ec;
   padding: 30px;
   border-radius: 25px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
 }
 
 .card h2 {
@@ -121,6 +142,11 @@ nav .active {
   border-radius: 18px;
   margin-top: 15px;
   gap: 10px;
+  transition: 0.3s;
+}
+
+.message:hover {
+  background: #e6e1d9;
 }
 
 .message p {
@@ -156,6 +182,13 @@ textarea {
   border-radius: 12px;
   border: none;
   background: #eee;
+  transition: 0.3s;
+}
+
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(31,163,122,0.4);
 }
 
 textarea {
@@ -174,6 +207,12 @@ textarea {
   color: white;
   font-size: 16px;
   cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(31,163,122,0.4);
 }
 
 /* ========================= */
@@ -196,7 +235,7 @@ textarea {
   }
 
   .hero h1 {
-    font-size: 38px;
+    font-size: clamp(26px, 5vw, 38px);
   }
 }
 
@@ -204,10 +243,18 @@ textarea {
 @media (max-width: 768px) {
   .navbar {
     padding: 15px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    width: 100%;
+    margin-top: 10px;
   }
 
   nav a {
-    margin-left: 15px;
+    margin-left: 0;
+    margin-right: 15px;
     font-size: 14px;
   }
 
@@ -217,11 +264,11 @@ textarea {
   }
 
   .hero h1 {
-    font-size: 28px;
+    font-size: clamp(22px, 6vw, 28px);
   }
 
   .container {
-    flex-direction: column; /* stack cards */
+    flex-direction: column;
     padding: 20px;
   }
 
